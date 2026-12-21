@@ -7,6 +7,8 @@ Usage:
 
 import sys
 import logging
+from pathlib import Path
+
 import microcore as mc
 
 
@@ -19,6 +21,9 @@ def test_llm(env_file: str, prompt: str = None) -> int:
     and verifies the answer contains "Paris".
     """
     try:
+        if not Path(env_file).is_file():
+            raise FileNotFoundError(f'File "{env_file}" does not exist')
+
         mc.configure(
             DOT_ENV_FILE=env_file,
             USE_LOGGING=mc.PRINT_STREAM,
